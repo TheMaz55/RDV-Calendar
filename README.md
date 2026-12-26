@@ -94,15 +94,15 @@ Les administrateurs disposent de fonctionnalités avancées :
 Pour que tout fonctionne il faudra que votre base de données **possède ces trois tables**:
 
 
-                                          ┌──────────────────────────┐
-      ┌─────────────────────┐             │      rdv_calendar        │             ┌──────────────────────────┐
-      │     event_preset    │             ├──────────────────────────┤             │          client          │
-      ├─────────────────────┤             │ id        (INT)          │             ├──────────────────────────┤
-      │ id       (INT)      │             │ start     (DATETIME)     │             │ id        (INT)          │
-      │ title    (VARCHAR)  │             │ end       (DATETIME)     │             │ start     (DATETIME)     │
-      └─────────────────────┘             │ id_client (INT)          │             └──────────────────────────┘
-                                          │ title     (VARCHAR)      │
-                                          └──────────────────────────┘
+                                        ┌──────────────────────────┐
+    ┌─────────────────────┐             │      rdv_calendar        │             ┌──────────────────────────┐
+    │     event_preset    │             ├──────────────────────────┤             │          client          │
+    ├─────────────────────┤             │ id        (INT)          │             ├──────────────────────────┤
+    │ id       (INT)      │             │ start     (DATETIME)     │             │ id        (INT)          │
+    │ title    (VARCHAR)  │             │ end       (DATETIME)     │             │ start     (DATETIME)     │
+    └─────────────────────┘             │ id_client (INT)          │             └──────────────────────────┘
+                                        │ title     (VARCHAR)      │
+                                        └──────────────────────────┘
 
 ---
 
