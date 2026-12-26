@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
   var containerEl = document.getElementById('external-events');
   var calendarEl = document.getElementById('calendar');
-  var checkbox = document.getElementById('drop-remove');
 
   new Draggable(containerEl, {
     itemSelector: '.fc-event',
@@ -69,9 +68,7 @@ document.addEventListener('DOMContentLoaded', function() {
           openPopup("backgroundContenuEvenement");
         },
         error: function(xhr) {
-        console.log("ERREUR");
         console.log(xhr.responseText);
-        
     }
     });
   },

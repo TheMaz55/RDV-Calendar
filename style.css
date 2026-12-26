@@ -59,37 +59,162 @@ body{
     margin: 3px 0;
 }
 
-/* POPUP */
+
+/* ==========================
+   POPUPS MINIMALISTES
+========================== */
 
 .popup {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  z-index: 99;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+    box-sizing: border-box;
 }
 
 .popup.hidden {
-  display: none;
+    display: none;
 }
+
+/* CONTENU */
 
 .popup-content {
-  background-color: rgb(101, 90, 90);
-  border: 2px solid black;
-  padding: 0% 1% 1% 1%;
-  border-radius: 10px;
-  min-width: 300px;
-
-  z-index: 98;
+    position: relative;
+    background: rgb(101, 90, 90);
+    color: white;
+    border: 2px solid black;
+    border-radius: 5px;
+    padding: 20px 25px;
+    width: 100%;
+    max-width: 430px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
-.bouttonsPopup{
+/* EN-TÊTE */
+
+.popup-header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.popup-header h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+/* CROIX */
+
+.croixPopup {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    padding: 0 5px;
+    transition: 0.2s;
+}
+
+.croixPopup:hover {
+    color: #d6d6d6;
+    transform: scale(1.15);
+}
+
+
+/* INPUTS ET SELECTS */
+
+.popup-content input,
+.popup-content select {
+    width: 100%;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid #333;
+    border-radius: 4px;
+    background: white;
+    color: #222;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.popup-content input:focus,
+.popup-content select:focus {
+    border: 2px solid black;
+}
+
+/* ESPACEMENT */
+
+.popup-content > div:not(.popup-header):not(.bouttonsPopup) {
+    margin-bottom: 12px;
+}
+
+.popup-content br {
+    display: none;
+}
+
+/* BOUTONS */
+
+.bouttonsPopup {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+.bouttonsPopup button {
+    padding: 9px 18px;
+    border: 1px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+/* VALIDER */
+
+.bouttonsPopup button:not(.fermerPopup) {
+    background: #e8e8e8;
+    color: black;
+}
+
+.bouttonsPopup button:not(.fermerPopup):hover {
+    background: white;
+}
+
+/* FERMER */
+
+.bouttonsPopup .fermerPopup {
+    background: rgb(75, 66, 66);
+    color: white;
+}
+
+.bouttonsPopup .fermerPopup:hover {
+    background: rgb(55, 48, 48);
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 500px) {
+    .popup-content {
+        padding: 18px;
+    }
+
+    .bouttonsPopup button {
+        flex: 1;
+    }
 }

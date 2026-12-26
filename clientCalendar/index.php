@@ -1,30 +1,5 @@
 <?php
-
-$host = "localhost";
-$dbname = "test";
-$user = "root";
-$password = "";
-
-try {
-    $pdo = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8",
-        $user,
-        $password
-    );
-
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-    echo "Connexion réussie !";
-} catch (PDOException $e) {
-    die("Erreur : " . $e->getMessage());
-}
-
-$stmt = $pdo->query("
-    SELECT id, title, start, end
-    FROM rdv_calendar
-"); 
-
-$events = $stmt->fetchAll();
+require "../config.php";
 ?>
 
 <html>
@@ -52,7 +27,10 @@ $events = $stmt->fetchAll();
         <!-- Popup Ajouter -->
         <div id="backgroundPopupAjouter" class="popup hidden">
             <div class="popup-content">
-                <h2>Ajouter un événement</h2>
+                <div class="popup-header">
+                    <h2>Ajouter un événement</h2>
+                    <button type="button" class="croixPopup" aria-label="Fermer">&times;</button>
+                </div>
                 <div>
                     <h2>Debut du RDV:</h2> <br>
                     <input class="debut" type="datetime-local" name="dateDebut" value="">
@@ -71,9 +49,8 @@ $events = $stmt->fetchAll();
                 <div>
                     <h2>Client:</h2> <br>
                     <select name="" id="clientSelect">
-                    <?php  
-                        $stmt = $pdo->query("SELECT `id`,`last_name`, `first_name` FROM `client`");
-                        while ($row = $stmt->fetch()) {
+                    <?php
+                        foreach ($client as $row) {
                             echo '<option value="'.$row["id"].'">'.$row["last_name"]." ".$row["first_name"].'</option>';
                         }
                     ?>
@@ -82,7 +59,7 @@ $events = $stmt->fetchAll();
                 <br>
                 <div class="bouttonsPopup">
                     <button class="validerPopupEvent">Valider</button>
-                    <button class="fermerPopup">Fermer</button>
+                    <button type="button" class="fermerPopup">Fermer</button>
                 </div>
             </div>
         </div>
@@ -90,24 +67,23 @@ $events = $stmt->fetchAll();
         <!-- Popup supprimer -->
         <div id="backgroundPopupSupprimer" class="popup hidden">
             <div class="popup-content">
-                <h2>Supprimer un événement</h2>
+                <div class="popup-header">
+                    <h2>Supprimer un événement</h2>
+                    <button type="button" class="croixPopup" aria-label="Fermer">&times;</button>
+                </div>
                 <select name="" id="idEvent">
                     <option id="selection" value="">Veuillez choisir un evenement</option>
                     <?php 
-                    $stmt = $pdo->query("SELECT title,EXTRACT(day FROM start) AS jourDebut, EXTRACT(month FROM start) AS moisDebut,EXTRACT(hour FROM start) AS heureDebutRDVdebut, EXTRACT(minute FROM start) AS minDebutRDVdebut, EXTRACT(day FROM end) AS jourFin, EXTRACT(month FROM end) AS moisFin, EXTRACT(hour FROM end) AS hourFin, EXTRACT(minute FROM end) AS minFin, id FROM `rdv_calendar` WHERE start > NOW() ORDER BY UNIX_TIMESTAMP(start) ASC ");
-                    $row = $stmt->fetch();
-                    if($row===false){
+                    if(empty($eventSupprimer)){
                         echo '<option id="selection" value="">Aucun évenement futur</option>';
 
                     }
                     else{
-                        $stmt = $pdo->query("SELECT title,EXTRACT(day FROM start) AS jourDebut, EXTRACT(month FROM start) AS moisDebut,EXTRACT(hour FROM start) AS heureDebutRDVdebut, EXTRACT(minute FROM start) AS minDebutRDVdebut, EXTRACT(day FROM end) AS jourFin, EXTRACT(month FROM end) AS moisFin, EXTRACT(hour FROM end) AS hourFin, EXTRACT(minute FROM end) AS minFin, id FROM `rdv_calendar` WHERE start > NOW() ORDER BY UNIX_TIMESTAMP(start) ASC ");
-                        while ($row = $stmt->fetch()) {
+                        foreach ($eventSupprimer as $row) {
                             echo '<option value="'.$row["id"].'">'.$row["title"]." du ".$row["jourDebut"]."/".$row["moisDebut"].", ".$row["heureDebutRDVdebut"]."h".$row["minDebutRDVdebut"]." au ".$row["jourFin"]."/".$row["moisFin"].", ".$row["hourFin"]."h".$row["minFin"].'</option>';
-                            }
+                        }
                         }
                     ?>
-                    
                 </select>
                 <br> <br>
                 <div class="bouttonsPopup">
@@ -115,50 +91,10 @@ $events = $stmt->fetchAll();
                     <button class="fermerPopup">Fermer</button>
                 </div>
             </div>
-        </div>
-
-
-        <!-- Popup contenu evenement -->
-        <div id="backgroundContenuEvenement" class="popup hidden">
-            <div class="popup-content">
-                <h2>Modifier un événement</h2>
-                <div>
-                    <h2>Debut du RDV:</h2> <br>
-                    <input class="debutModifier" type="datetime-local" name="dateDebut" value="">
-                </div>
-                <br>
-                <div>
-                    <h2>Fin du RDV:</h2> <br>
-                    <input class="finModifier" type="datetime-local" name="dateFin" value="">
-                </div>
-                <br>
-                <div>
-                    <h2>Nom du RDV:</h2> <br>
-                    <input type="text" class="titleModifier" value="">                
-                </div>
-                <br>
-                <div>
-                    <h2>Client:</h2> <br>
-                    <select name="" id="clientSelect2">
-                    <?php  
-                        $stmt = $pdo->query("SELECT `id`,`last_name`, `first_name` FROM `client`");
-                        while ($row = $stmt->fetch()) {
-                            echo '<option value="'.$row["id"].'">'.$row["last_name"]." ".$row["first_name"].'</option>';
-                        }
-                    ?>
-                    </select>
-                </div>
-                <br>
-                <div class="bouttonsPopup">
-                    <button class="ModifierEvent" value="">Modifier</button>
-                    <button class="fermerPopup">Fermer</button>
-                </div>
-            </div>
-        </div> 
+        </div>  
 
         <script>
-            const eventsBDD = <?= json_encode($events) ?>;
-            console.log(eventsBDD);
+            const eventsBDD = <?= json_encode($eventsClient) ?>;
         </script>
         <script src="../popup.js"></script>
         <script src="./calendarClient.js"></script>

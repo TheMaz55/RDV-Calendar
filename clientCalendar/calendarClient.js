@@ -5,30 +5,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
   var Calendar = FullCalendar.Calendar;
-  var Draggable = FullCalendar.Draggable;
 
-  var containerEl = document.getElementById('external-events');
   var calendarEl = document.getElementById('calendar');
-  var checkbox = document.getElementById('drop-remove');
-
-  new Draggable(containerEl, {
-    itemSelector: '.fc-event',
-    eventData: function(eventEl) {
-      return {
-        title: eventEl.innerText
-      };
-    }
-  });
 
   var calendar = new Calendar(calendarEl, {
     headerToolbar: {
       left: 'prev,next today',
-      center: 'title addEventButton deleteEventButton',
+      center: 'title',
       right: 'dayGridMonth,timeGridWeek,timeGridDay'
     },
 
-    editable:     true,
-    droppable:    true,
+    editable:     false,
+    droppable:    false,
     selectable:   false,
     dragScroll:   true,
     nowIndicator: true,
@@ -46,23 +34,6 @@ document.addEventListener('DOMContentLoaded', function() {
     //le calendrier en français
     locale: 'fr',
     height: 'auto',
-
-    customButtons: {
-      //Boutton ajouter (aide de l'ia pour les vérifications)
-      addEventButton: {
-        text: 'Ajouter un evenement',
-        click: function() {
-          openPopup("backgroundPopupAjouter");
-        }
-      },
-      //Boutton supprimer
-      deleteEventButton: {
-        text: 'Supprimer un evenement',
-        click: function() {
-          openPopup("backgroundPopupSupprimer");
-        }
-      }
-    },  
 
     //Les évenements sont récuprés sous format JSON
     events: eventsBDD
