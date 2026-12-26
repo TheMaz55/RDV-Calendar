@@ -39,6 +39,8 @@ Elle pourra vous aider à adapter le projet à votre environnement.
 
 # ✨ Fonctionnalités
 
+- Respect des horaires de bureau: impossible de prendre rdv sur ces horaires
+
 ## 👤 Espace client
 
 Les clients peuvent :
@@ -78,7 +80,28 @@ Les administrateurs disposent de fonctionnalités avancées :
 
 # 📷 Aperçu
 
-*(Ajoutez ici des captures d'écran du projet)*
+**Calendrier Administrateur :**
+<img width="1833" height="885" alt="image" src="https://github.com/user-attachments/assets/7876355b-d46d-4a16-88f1-8b2a4734914a" />
+
+**Calendrier Client :**
+<img width="1852" height="772" alt="image" src="https://github.com/user-attachments/assets/932c687c-2d92-45ea-baee-51db55c4c46a" />
+
+
+---
+
+# 🗄️ Schéma de base de données
+Pour que tout fonctionne il faudra que votre base de données **possède ces trois tables**:
+
+
+                                                      ┌──────────────────────────┐
+                  ┌─────────────────────┐             │      rdv_calendar        │             ┌──────────────────────────┐
+                  │     event_preset    │             ├──────────────────────────┤             │          client          │
+                  ├─────────────────────┤             │ id        (INT)          │             ├──────────────────────────┤
+                  │ id       (INT)      │             │ start     (DATETIME)     │             │ id        (INT)          │
+                  │ title    (VARCHAR)  │             │ end       (DATETIME)     │             │ start     (DATETIME)     │
+                  └─────────────────────┘             │ id_client (INT)          │             └──────────────────────────┘
+                                                      │ title     (VARCHAR)      │
+                                                      └──────────────────────────┘
 
 ---
 
@@ -87,4 +110,4 @@ Les administrateurs disposent de fonctionnalités avancées :
 Clonez le projet :
 
 ```bash
-git clone https://github.com/votre-utilisateur/RDV-Calendar.git
+git clone https://github.com/TheMaz55/RDV-Calendar.git
