@@ -40,6 +40,7 @@ Elle pourra vous aider à adapter le projet à votre environnement.
 # ✨ Fonctionnalités
 
 - Respect des horaires de bureau: impossible de prendre rdv sur ces horaires
+- Impossibilité de supprimer des événements déjà passés
 
 ## 👤 Espace client
 
